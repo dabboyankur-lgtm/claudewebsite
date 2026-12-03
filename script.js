@@ -11,7 +11,9 @@
    8. Prompt generator & copy button
    9. Navigation (mobile menu + active link)
    10. Toast pop-up messages
-   11. Start the app
+   11. AI Practice Lab (rule-based prompt coach)
+   12. Completion celebration
+   13. Start the app
    ========================================================= */
 
 
@@ -43,6 +45,14 @@ const modules = [
     lessons: ["m3-l1", "m3-l2", "m3-l3", "m3-l4"],
     badge: "Ethics Guardian 🛡️"
   }
+];
+
+// AI Practice Lab challenges. Each one gives its XP only once.
+// "check" receives the prompt's score (0-10) and returns true when the challenge is met.
+const labChallenges = [
+  { id: "firstPrompt",   text: "Get feedback on your first prompt", xp: 15, check: function (score) { return true; } },
+  { id: "goodPrompt",    text: "Write a prompt that scores 7/10 or higher", xp: 15, check: function (score) { return score >= 7; } },
+  { id: "perfectPrompt", text: "Write a perfect 10/10 prompt", xp: 20, check: function (score) { return score === 10; } }
 ];
 
 // Rank names shown on the dashboard as students level up (every 100 XP = 1 level).
@@ -189,7 +199,7 @@ const quizData = {
         "The name of a famous scientist"
       ],
       answer: 2,
-      explanation: "Keep personal information private. What you type into an AI tool may be stored."
+      explanation: "Keep personal information private. Depending on the service and its settings, what you type may be saved, reviewed, or used for training."
     },
     {
       question: "What is a deepfake?",
@@ -229,19 +239,29 @@ const quizData = {
 
 
 /* ---------- 3. SAVING & LOADING PROGRESS ---------- */
-// progress looks like: { lessons: { "m1-l1": true }, quizScores: { m1: 4 } }
+// progress looks like:
+// { lessons: { "m1-l1": true }, quizScores: { m1: 4 }, labChallenges: { firstPrompt: true } }
 let progress = loadProgress();
+
+function emptyProgress() {
+  return { lessons: {}, quizScores: {}, labChallenges: {} };
+}
 
 function loadProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (saved && saved.lessons && saved.quizScores) {
-      return saved;
+    if (saved && typeof saved === "object") {
+      // "|| {}" keeps older saves (from before the Practice Lab existed) working.
+      return {
+        lessons: saved.lessons || {},
+        quizScores: saved.quizScores || {},
+        labChallenges: saved.labChallenges || {}
+      };
     }
   } catch (error) {
     // If localStorage is blocked or the data is broken, start fresh.
   }
-  return { lessons: {}, quizScores: {} };
+  return emptyProgress();
 }
 
 function saveProgress() {
@@ -278,7 +298,22 @@ function getModuleSteps(module) {
   return getLessonsDone(module) + (isQuizPassed(module.id) ? 1 : 0);
 }
 
-// Total XP is calculated from saved progress, so it is always accurate.
+function countCompletedModules() {
+  return modules.filter(isModuleComplete).length;
+}
+
+function allModulesComplete() {
+  return countCompletedModules() === modules.length;
+}
+
+function countLabChallengesDone() {
+  return labChallenges.filter(function (challenge) {
+    return progress.labChallenges[challenge.id] === true;
+  }).length;
+}
+
+// Total XP is calculated from saved progress (not added up click by click),
+// so the same lesson, quiz answer, or challenge can never be counted twice.
 function calculateXP() {
   let xp = 0;
   modules.forEach(function (module) {
@@ -286,6 +321,11 @@ function calculateXP() {
     xp += getBestScore(module.id) * XP_PER_CORRECT_ANSWER;
     if (isModuleComplete(module)) {
       xp += XP_MODULE_BONUS;
+    }
+  });
+  labChallenges.forEach(function (challenge) {
+    if (progress.labChallenges[challenge.id]) {
+      xp += challenge.xp;
     }
   });
   return xp;
@@ -298,7 +338,26 @@ function calculateMaxXP() {
     max += quizData[module.id].length * XP_PER_CORRECT_ANSWER;
     max += XP_MODULE_BONUS;
   });
+  labChallenges.forEach(function (challenge) {
+    max += challenge.xp;
+  });
   return max;
+}
+
+// Finds the first unfinished lesson or quiz so the dashboard can suggest it.
+function getNextStep() {
+  for (const module of modules) {
+    for (const lessonId of module.lessons) {
+      if (!progress.lessons[lessonId]) {
+        const title = document.querySelector('[data-lesson="' + lessonId + '"]').closest(".lesson").querySelector("h3").textContent;
+        return { href: "#lesson-" + lessonId, text: title + " (" + module.name + ")" };
+      }
+    }
+    if (!isQuizPassed(module.id)) {
+      return { href: "#quiz-" + module.id, text: "the " + module.name + " quiz" };
+    }
+  }
+  return null;
 }
 
 
@@ -314,6 +373,21 @@ function updateUI() {
   document.getElementById("max-xp").textContent = calculateMaxXP();
   document.getElementById("level").textContent = level;
   document.getElementById("rank").textContent = ranks[Math.min(level - 1, ranks.length - 1)];
+  document.getElementById("next-level").textContent = level >= ranks.length
+    ? "🏆 Top level reached!"
+    : (level * 100 - xp) + " XP to Level " + (level + 1);
+
+  // Quick stat tiles
+  const modulesDone = countCompletedModules();
+  let lessonsDone = 0;
+  modules.forEach(function (module) { lessonsDone += getLessonsDone(module); });
+  document.getElementById("modules-done").textContent = modulesDone;
+  document.getElementById("badges-done").textContent = modulesDone; // one badge per completed module
+  document.getElementById("lessons-done").textContent = lessonsDone;
+  document.getElementById("lab-done").textContent = countLabChallengesDone();
+
+  updateWelcome(xp, level);
+  updateChallengeList();
 
   // Overall progress bar
   let stepsDone = 0;
@@ -355,12 +429,16 @@ function updateUI() {
     document.querySelector('[data-steps="' + module.id + '"]').textContent = steps;
     document.querySelector('[data-module-card="' + module.id + '"]').classList.toggle("complete", complete);
     const moduleBtn = document.querySelector('[data-module-btn="' + module.id + '"]');
-    moduleBtn.textContent = complete ? "Review Module" : steps > 0 ? "Continue Module" : "Start Module";
+    moduleBtn.textContent = complete ? "Review Module →" : steps > 0 ? "Continue Module →" : "Start Module →";
 
-    // Dashboard checklist
+    // Dashboard checklist + quiz score chip
     const checkItem = document.querySelector('[data-check="' + module.id + '"]');
     checkItem.classList.toggle("done", complete);
     checkItem.querySelector(".check-icon").textContent = complete ? "✓" : "○";
+    const quizChip = document.querySelector('[data-quiz-score="' + module.id + '"]');
+    const attempted = progress.quizScores[module.id] !== undefined;
+    quizChip.textContent = attempted ? "Quiz: " + getBestScore(module.id) + "/5" : "Quiz: –";
+    quizChip.className = "quiz-chip" + (attempted ? (isQuizPassed(module.id) ? " passed" : " failed") : "");
 
     // Badges
     const badge = document.querySelector('[data-badge="' + module.id + '"]');
@@ -393,10 +471,36 @@ function updateUI() {
   });
 }
 
+// Updates the welcome message and "next step" button on the dashboard.
+function updateWelcome(xp, level) {
+  const title = document.getElementById("welcome-title");
+  const message = document.getElementById("welcome-message");
+  const nextBtn = document.getElementById("next-step-btn");
+  const celebrateBtn = document.getElementById("show-celebration-btn");
+  const nextStep = getNextStep();
+
+  title.textContent = xp > 0 ? "Welcome back, AI Explorer!" : "Welcome, AI Explorer!";
+
+  if (allModulesComplete()) {
+    message.textContent = "You've completed every module and earned " + xp + " XP. You're an official AI ACADEMY graduate! 🎓";
+    nextBtn.hidden = true;
+    celebrateBtn.hidden = false;
+  } else {
+    message.textContent = xp > 0
+      ? "You're Level " + level + " with " + xp + " XP. Next up: " + nextStep.text + "."
+      : "Start with Module 1 to earn your first XP. Next up: " + nextStep.text + ".";
+    nextBtn.href = nextStep.href;
+    nextBtn.textContent = xp > 0 ? "Continue Learning →" : "Start Learning →";
+    nextBtn.hidden = false;
+    celebrateBtn.hidden = true;
+  }
+}
+
 // Runs a change, then shows pop-ups for any XP earned and badges unlocked.
 function applyProgressChange(changeFunction, message) {
   const xpBefore = calculateXP();
   const completeBefore = modules.map(isModuleComplete);
+  const graduatedBefore = allModulesComplete();
 
   changeFunction();
   saveProgress();
@@ -416,12 +520,20 @@ function applyProgressChange(changeFunction, message) {
   });
 
   updateUI();
+
+  // Show the celebration only at the moment the last module is completed.
+  if (!graduatedBefore && allModulesComplete()) {
+    setTimeout(showCelebration, 900);
+  }
 }
 
 
 /* ---------- 6. LESSONS ---------- */
 function setupLessons() {
   document.querySelectorAll("[data-lesson]").forEach(function (button) {
+    // Give each lesson card an id (like "lesson-m1-l2") so the dashboard can link to it.
+    button.closest(".lesson").id = "lesson-" + button.dataset.lesson;
+
     button.addEventListener("click", function () {
       const lessonId = button.dataset.lesson;
       if (progress.lessons[lessonId]) return;
@@ -449,7 +561,8 @@ function renderQuiz(moduleId) {
       '<span class="quiz-best"></span>' +
     "</div>" +
     '<p class="quiz-intro">Answer all 5 questions. Score ' + PASSING_SCORE +
-    "/5 or higher to pass. You earn " + XP_PER_CORRECT_ANSWER + " XP for each correct answer on your best attempt.</p>";
+    "/5 or higher to pass. When you finish, you earn " + XP_PER_CORRECT_ANSWER +
+    " XP for each correct answer on your best attempt (retakes only add XP if you beat your best score).</p>";
 
   questions.forEach(function (q, questionIndex) {
     const questionDiv = document.createElement("div");
@@ -676,9 +789,11 @@ function setupNavigation() {
 function setupReset() {
   document.getElementById("reset-btn").addEventListener("click", function () {
     if (!confirm("Reset all your XP, badges, and progress? This cannot be undone.")) return;
-    progress = { lessons: {}, quizScores: {} };
+    progress = emptyProgress();
     saveProgress();
     modules.forEach(function (module) { renderQuiz(module.id); });
+    clearChat();
+    hideCelebration();
     updateUI();
     showToast("Progress reset. Time for a fresh start!");
   });
@@ -700,10 +815,406 @@ function showToast(message, isBadge) {
 }
 
 
-/* ---------- 11. START THE APP ---------- */
+/* ---------- 11. AI PRACTICE LAB (RULE-BASED PROMPT COACH) ---------- */
+// IMPORTANT: Prompt Coach is a SIMULATOR. It does not use a real AI model, an API, or the internet.
+// It checks the student's prompt with simple word patterns, gives a score, and builds feedback.
+//
+// Scoring (10 points total):
+//   Clarity  0-3  (is it a full, clear request without vague words?)
+//   Task     0-3  (action word + specific topic)
+//   Context  0-2  (role, audience/grade level, or purpose)
+//   Format   0-2  (format like "bullet points" + a length/amount/reading level)
+
+// Action words that show a clear task.
+const ACTION_WORDS = /\b(explain|tell|summari[sz]e|create|make|write|list|compare|contrast|quiz|describe|define|outline|analy[sz]e|translate|brainstorm|review|solve|teach|plan|generate|give|show|identify|suggest|rewrite|edit|proofread|evaluate|break down|walk me through|guide me|help me (understand|study|practice|learn|review|prepare))\b/;
+// Who the answer is for (audience or level).
+const AUDIENCE_WORDS = /\b(\d{1,2}(st|nd|rd|th)?[- ]?grade(r|rs)?|grade \d{1,2}|freshman|sophomore|junior|senior|high school|middle school|college|beginner|student|students|teen|teenager|kid|class)\b/;
+// Giving the AI a role.
+const ROLE_WORDS = /\b(act as|you are an?|pretend|role of|tutor|teacher|coach|expert)\b/;
+// Explaining the purpose.
+const PURPOSE_WORDS = /\b(for my|because|so that|so i can|i am studying|i'm studying|studying for|prepare|preparing|upcoming|test|exam|project|assignment|homework|presentation|i need to|i want to)\b/;
+// Asking for a specific format.
+const FORMAT_WORDS = /\b(bullet points?|bullets?|list|table|chart|steps|step[- ]by[- ]step|paragraphs?|sentences?|summary|outline|flashcards?|questions|multiple[- ]choice|examples?|analogy|diagram|timeline|study guide|one (question )?at a time|words)\b/;
+// Asking for a length, amount, or reading level.
+const DETAIL_WORDS = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|short|brief|under|simple language|simple terms|simple words|easy to understand|plain language|in detail|detailed)\b/;
+// Vague filler words.
+const VAGUE_WORDS = /\b(stuff|things|something|anything|whatever|etc|idk)\b/;
+// Special cases.
+const GREETING_WORDS = /^(hi|hello|hey|yo|sup|hola|good (morning|afternoon|evening))\b/;
+const PRIVATE_INFO = /([^\s@]+@[^\s@]+\.[a-z]{2,})|(\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b)|\b(password|passcode|home address|my address|social security|ssn)\b/;
+const CHEATING_WORDS = /\b(write my (essay|paper|report|assignment)|do my (homework|assignment|essay|worksheet)|answer key|answers (to|for) (my|the|this) (test|quiz|homework|worksheet|exam)|write (an|the|my) essay for me)\b/;
+
+// Words that don't count as a "specific topic".
+const GENERIC_WORDS = ["science", "math", "history", "english", "biology", "chemistry", "physics", "homework", "topic",
+  "subject", "school", "help", "stuff", "things", "thing", "something", "anything", "everything", "info", "information"];
+const STOP_WORDS = ["the", "and", "for", "with", "about", "from", "into", "using", "use", "this", "that", "these", "those",
+  "please", "can", "could", "would", "should", "will", "you", "your", "what", "how", "why", "when", "who", "which", "are",
+  "was", "were", "been", "have", "has", "had", "does", "did", "not", "but", "its", "it's", "also", "more", "most", "some",
+  "any", "each", "than", "then", "very", "just", "like", "need", "want", "know", "get", "act", "language", "simple", "grade",
+  "points", "point", "time", "question", "multiple", "choice", "study", "guide", "level", "way", "easy", "understand", "able", "all", "out"];
+
+// Returns the specific topic words in a prompt (for example "photosynthesis").
+function getTopicWords(text) {
+  const words = text.replace(/[^a-z\s'-]/g, " ").split(/[\s-]+/);
+  const topic = [];
+  words.forEach(function (word) {
+    word = word.replace(/'/g, "");
+    const skip = word.length < 3 || STOP_WORDS.includes(word) || GENERIC_WORDS.includes(word) ||
+      ACTION_WORDS.test(word) || AUDIENCE_WORDS.test(word) || ROLE_WORDS.test(word) || PURPOSE_WORDS.test(word) ||
+      FORMAT_WORDS.test(word) || DETAIL_WORDS.test(word) || VAGUE_WORDS.test(word);
+    if (!skip && !topic.includes(word)) topic.push(word);
+  });
+  return topic;
+}
+
+// Checks a prompt and returns its scores and what was found.
+function analyzePrompt(prompt) {
+  // Remove emails and phone numbers so they aren't mistaken for topic or format words.
+  const text = prompt.toLowerCase()
+    .replace(/[^\s@]+@[^\s@]+\.[a-z]{2,}/g, " ")
+    .replace(/\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/g, " ");
+  const wordCount = prompt.trim().split(/\s+/).length;
+  // Remove grade levels first so "10th grade" doesn't count as an amount like "10 bullet points".
+  const textWithoutGrades = text.replace(/\b\d{1,2}(st|nd|rd|th)?[- ]?grade(r|rs)?\b/g, " ").replace(/\bgrade \d{1,2}\b/g, " ");
+
+  const actionMatch = text.match(ACTION_WORDS);
+  const formatMatch = text.match(FORMAT_WORDS);
+  const result = {
+    wordCount: wordCount,
+    actionWord: actionMatch ? actionMatch[0] : null,
+    formatWord: formatMatch ? formatMatch[0] : null,
+    topicWords: getTopicWords(text),
+    hasAudience: AUDIENCE_WORDS.test(text),
+    hasRole: ROLE_WORDS.test(text),
+    hasPurpose: PURPOSE_WORDS.test(text),
+    hasDetail: DETAIL_WORDS.test(textWithoutGrades),
+    isVague: VAGUE_WORDS.test(text),
+    hasPrivateInfo: PRIVATE_INFO.test(prompt.toLowerCase()),
+    asksToCheat: CHEATING_WORDS.test(prompt.toLowerCase())
+  };
+
+  // Clarity (0-3): longer, complete requests are clearer; vague words and rambling lower it.
+  let clarity = wordCount <= 4 ? 1 : wordCount <= 7 ? 2 : 3;
+  if (result.isVague) clarity--;
+  if (wordCount > 120) clarity--;
+  result.clarity = Math.max(0, clarity);
+
+  // Task (0-3): an action word, a specific topic, and extra detail about it.
+  let task = 0;
+  if (result.actionWord) task++;
+  if (result.topicWords.length >= 1) task++;
+  if (result.topicWords.length >= 2 || (result.topicWords.length >= 1 && result.formatWord)) task++;
+  result.task = task;
+
+  // Context (0-2): one point each for role, audience, or purpose (max 2).
+  const contextCount = (result.hasRole ? 1 : 0) + (result.hasAudience ? 1 : 0) + (result.hasPurpose ? 1 : 0);
+  result.context = Math.min(2, contextCount);
+
+  // Format (0-2): a format, plus a length/amount/reading level.
+  result.format = (result.formatWord ? 1 : 0) + (result.hasDetail ? 1 : 0);
+
+  result.score = result.clarity + result.task + result.context + result.format;
+  // A prompt that asks AI to do your schoolwork for you is not a "good" study prompt, so cap its score.
+  if (result.asksToCheat) result.score = Math.min(result.score, 4);
+  return result;
+}
+
+// Builds a stronger version of the student's prompt by adding the missing parts.
+function buildImprovedPrompt(prompt, result) {
+  if (!result.actionWord || result.topicWords.length === 0) {
+    return "Act as a biology tutor. Explain photosynthesis to a 9th-grade student in 5 bullet points, using simple language.";
+  }
+  let improved = prompt.trim().replace(/[.!?]+$/, "");
+  if (!result.hasRole) {
+    improved = "Act as a helpful tutor. " + improved.charAt(0).toUpperCase() + improved.slice(1);
+  }
+  if (!result.hasAudience) improved += " for a 10th-grade student";
+  if (!result.formatWord) improved += " in 5 bullet points";
+  else if (!result.hasDetail) improved += ", using simple language";
+  return improved + ".";
+}
+
+// Small helper to create an element with a class and text.
+function makeEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text) el.textContent = text;
+  return el;
+}
+
+function addListSection(parent, heading, items) {
+  parent.appendChild(makeEl("h5", "", heading));
+  const list = makeEl("ul");
+  items.forEach(function (item) { list.appendChild(makeEl("li", "", item)); });
+  parent.appendChild(list);
+}
+
+// Creates the coach's feedback message for a scored prompt.
+function buildFeedbackMessage(prompt, result) {
+  const score = result.score;
+  let tier, label, intro;
+  if (result.asksToCheat) {
+    tier = "tier-low"; label = "Rethink this prompt";
+    intro = "This prompt asks AI to do your schoolwork for you, so it can't score well here. Strong study prompts ask AI to help you learn.";
+  } else if (score <= 3) {
+    tier = "tier-low"; label = "Needs work";
+    intro = "This prompt is too vague for an AI to give a really useful answer. It needs a specific topic, a clear task, and some context.";
+  } else if (score <= 6) {
+    tier = "tier-mid"; label = "Getting there";
+    intro = "Good start! The AI will understand the basic request, but adding context and a format will get you a much better answer.";
+  } else if (score <= 9) {
+    tier = "tier-high"; label = "Strong prompt";
+    intro = "Strong prompt! It includes a clear task and helpful details. A small tweak could make it perfect.";
+  } else {
+    tier = "tier-top"; label = "Excellent prompt";
+    intro = "Excellent! It's clear, specific, gives context, and asks for a format. This is how skilled AI users write prompts.";
+  }
+
+  const msg = makeEl("div", "msg msg-bot");
+
+  // Score circle + summary
+  const scoreRow = makeEl("div", "score-row");
+  const circle = makeEl("div", "score-circle " + tier);
+  circle.appendChild(makeEl("strong", "", String(score)));
+  circle.appendChild(makeEl("small", "", "/10"));
+  const summary = makeEl("div");
+  summary.appendChild(makeEl("p", "score-label", label));
+  summary.appendChild(makeEl("p", "score-intro", intro));
+  scoreRow.appendChild(circle);
+  scoreRow.appendChild(summary);
+  msg.appendChild(scoreRow);
+
+  // Score breakdown bars
+  const breakdown = makeEl("div", "breakdown");
+  [["Clarity", result.clarity, 3], ["Task", result.task, 3], ["Context", result.context, 2], ["Format", result.format, 2]]
+    .forEach(function (row) {
+      const line = makeEl("div", "breakdown-row");
+      line.appendChild(makeEl("span", "", row[0]));
+      const bar = makeEl("div", "breakdown-bar");
+      const fill = makeEl("div", "breakdown-fill");
+      fill.style.width = (row[1] / row[2]) * 100 + "%";
+      bar.appendChild(fill);
+      line.appendChild(bar);
+      line.appendChild(makeEl("span", "breakdown-value", row[1] + "/" + row[2]));
+      breakdown.appendChild(line);
+    });
+  msg.appendChild(breakdown);
+
+  // What went well
+  const strengths = [];
+  if (result.clarity === 3) strengths.push("Your prompt is clear and written as a complete request.");
+  if (result.actionWord) strengths.push('You used a clear action word ("' + result.actionWord + '"), so the AI knows what to do.');
+  if (result.topicWords.length > 0) {
+    strengths.push("You named a specific topic (" + result.topicWords.slice(0, 3).map(function (w) { return '"' + w + '"'; }).join(", ") + ").");
+  }
+  if (result.hasRole) strengths.push("You gave the AI a role, which shapes the style and expertise of the answer.");
+  if (result.hasAudience) strengths.push("You gave context about who the answer is for, so the AI can match your level.");
+  if (result.hasPurpose) strengths.push("You explained your goal, which helps the AI focus on what matters to you.");
+  if (result.formatWord) strengths.push('You asked for a specific output format ("' + result.formatWord + '").');
+  if (result.hasDetail) strengths.push("You set a length, amount, or reading level.");
+  if (strengths.length === 0) strengths.push("You're asking for help, which is a great first step!");
+  addListSection(msg, "✅ What you did well", strengths);
+
+  // How to improve (top 3 tips)
+  const tips = [];
+  if (result.wordCount <= 4) tips.push("Your prompt is very short. Write a full sentence that says exactly what you need.");
+  if (!result.actionWord) tips.push('Start with a clear action word such as "Explain," "Summarize," "Compare," or "Quiz me on."');
+  if (result.topicWords.length === 0) tips.push('Name a specific topic. Instead of "science," try "photosynthesis" or "Newton\'s laws of motion."');
+  else if (result.task < 3) tips.push("Add more detail about which part of the topic you need help with.");
+  if (result.isVague) tips.push('Replace vague words like "stuff" or "things" with exact terms.');
+  if (result.context < 2) {
+    if (!result.hasAudience) tips.push('Add context about your level, like "for a 10th-grade student."');
+    if (!result.hasRole) tips.push('Give the AI a role, like "Act as a biology tutor."');
+    if (!result.hasPurpose) tips.push('Say why you need it, like "I\'m studying for a test on Friday."');
+  }
+  if (!result.formatWord) tips.push('Ask for a format, like "in 5 bullet points," "as a table," or "as 3 practice questions."');
+  if (!result.hasDetail) tips.push('Set a length or reading level, like "in under 100 words" or "using simple language."');
+  if (result.wordCount > 120) tips.push("Your prompt is very long. Trim it so the main request stands out.");
+  if (tips.length === 0) tips.push("Nothing to fix! Next, practice follow-up prompts like \"Can you give me a real-world example?\"");
+  addListSection(msg, "💡 How to improve", tips.slice(0, 3));
+
+  // Safety checks (connect to Module 3)
+  const hasPrivateInfo = result.hasPrivateInfo;
+  const asksToCheat = result.asksToCheat;
+
+  // Stronger version the student can try (only if it really scores higher,
+  // and never for prompts with private info or that ask AI to do the work).
+  if (score < 10 && !hasPrivateInfo && !asksToCheat) {
+    const improved = buildImprovedPrompt(prompt, result);
+    if (analyzePrompt(improved).score > score) {
+      const upgrade = makeEl("div", "upgrade");
+      upgrade.appendChild(makeEl("p", "upgrade-label", result.actionWord && result.topicWords.length ? "Try this stronger version:" : "Example of a stronger prompt:"));
+      upgrade.appendChild(makeEl("p", "upgrade-text", improved));
+      const useBtn = makeEl("button", "btn btn-ghost btn-small", "Use this prompt");
+      useBtn.addEventListener("click", function () {
+        const input = document.getElementById("chat-input");
+        input.value = improved;
+        input.focus();
+      });
+      upgrade.appendChild(useBtn);
+      msg.appendChild(upgrade);
+    }
+  }
+
+  // Safety reminders
+  if (hasPrivateInfo) {
+    msg.appendChild(makeEl("p", "msg-warning", "🔒 Privacy check: it looks like your prompt includes personal information (like an email, phone number, or password). Never share private details with an AI tool."));
+  }
+  if (asksToCheat) {
+    msg.appendChild(makeEl("p", "msg-warning", "📚 Academic integrity check: asking AI to do your work for you usually breaks school rules. Try asking it to help you learn instead, like \"Give me feedback on my essay outline.\""));
+  }
+
+  return msg;
+}
+
+function addChatMessage(element) {
+  const messages = document.getElementById("chat-messages");
+  messages.appendChild(element);
+  // Scroll so the top of the newest message is visible.
+  messages.scrollTop = element.offsetTop - 12;
+}
+
+function addWelcomeMessage() {
+  addChatMessage(makeEl("div", "msg msg-bot",
+    "Hi! I'm Prompt Coach, a prompt practice simulator (not a real AI). Type a prompt you might send to ChatGPT, Claude, or Gemini, and I'll score it out of 10 and show you how to make it better. Not sure where to start? Tap an example below."));
+}
+
+function clearChat() {
+  document.getElementById("chat-messages").innerHTML = "";
+  document.getElementById("chat-input").value = "";
+  addWelcomeMessage();
+}
+
+let coachIsTyping = false;
+
+function sendPrompt() {
+  const input = document.getElementById("chat-input");
+  const prompt = input.value.trim();
+  if (prompt === "" || coachIsTyping) return;
+
+  addChatMessage(makeEl("div", "msg msg-user", prompt));
+  input.value = "";
+
+  // Show a short "typing" animation so the coach feels like a chat partner.
+  coachIsTyping = true;
+  document.getElementById("send-btn").disabled = true;
+  const typing = makeEl("div", "msg msg-bot typing");
+  typing.innerHTML = "<span></span><span></span><span></span>";
+  typing.setAttribute("aria-label", "Prompt Coach is typing");
+  addChatMessage(typing);
+
+  setTimeout(function () {
+    typing.remove();
+    coachIsTyping = false;
+    document.getElementById("send-btn").disabled = false;
+
+    const lower = prompt.toLowerCase();
+    const wordCount = prompt.split(/\s+/).length;
+
+    // Special case: greetings
+    if (GREETING_WORDS.test(lower) && wordCount <= 4) {
+      addChatMessage(makeEl("div", "msg msg-bot",
+        "Hello! 👋 I'm here to help you practice writing prompts. Type a request you'd give an AI tool, like \"Explain how vaccines work for a 9th-grade student in 5 bullet points.\""));
+      return;
+    }
+    // Special case: no real words
+    if (!/[a-z]{2,}/.test(lower)) {
+      addChatMessage(makeEl("div", "msg msg-bot",
+        "I couldn't find any words to check. Try typing a full prompt, like \"Summarize the water cycle in 3 sentences.\""));
+      return;
+    }
+
+    const result = analyzePrompt(prompt);
+    addChatMessage(buildFeedbackMessage(prompt, result));
+
+    // Award Practice Lab challenges (each one only once).
+    applyProgressChange(function () {
+      labChallenges.forEach(function (challenge) {
+        if (challenge.check(result.score)) progress.labChallenges[challenge.id] = true;
+      });
+    }, "Practice Lab challenge complete!");
+  }, 700);
+}
+
+// Draws the challenge checklist from the labChallenges list.
+function updateChallengeList() {
+  const list = document.getElementById("challenge-list");
+  list.innerHTML = "";
+  labChallenges.forEach(function (challenge) {
+    const done = progress.labChallenges[challenge.id] === true;
+    const item = makeEl("li", done ? "done" : "");
+    item.appendChild(makeEl("span", "check-icon", done ? "✓" : "○"));
+    item.appendChild(makeEl("span", "challenge-text", challenge.text));
+    item.appendChild(makeEl("span", "xp-tag", "+" + challenge.xp + " XP"));
+    list.appendChild(item);
+  });
+}
+
+function setupPracticeLab() {
+  const input = document.getElementById("chat-input");
+
+  document.getElementById("chat-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    sendPrompt();
+  });
+
+  // Enter sends the message. Shift + Enter makes a new line.
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      sendPrompt();
+    }
+  });
+
+  document.getElementById("clear-chat-btn").addEventListener("click", clearChat);
+
+  document.querySelectorAll(".example-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      input.value = chip.dataset.example;
+      sendPrompt();
+    });
+  });
+
+  addWelcomeMessage();
+}
+
+
+/* ---------- 12. COMPLETION CELEBRATION ---------- */
+function showCelebration() {
+  if (!allModulesComplete()) return; // only for graduates
+  document.getElementById("celebration-xp").textContent = calculateXP();
+  document.getElementById("celebration").hidden = false;
+  document.body.classList.add("no-scroll");
+  document.getElementById("revisit-btn").focus();
+}
+
+function hideCelebration() {
+  document.getElementById("celebration").hidden = true;
+  document.body.classList.remove("no-scroll");
+}
+
+function setupCelebration() {
+  const overlay = document.getElementById("celebration");
+  document.getElementById("celebration-close").addEventListener("click", hideCelebration);
+  document.getElementById("revisit-btn").addEventListener("click", hideCelebration);
+  document.getElementById("show-celebration-btn").addEventListener("click", showCelebration);
+
+  // Click outside the box or press Escape to close.
+  overlay.addEventListener("click", function (event) {
+    if (event.target === overlay) hideCelebration();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !overlay.hidden) hideCelebration();
+  });
+}
+
+
+/* ---------- 13. START THE APP ---------- */
 modules.forEach(function (module) { renderQuiz(module.id); });
 setupLessons();
 setupPromptGenerator();
+setupPracticeLab();
+setupCelebration();
 setupNavigation();
 setupReset();
 updateUI();

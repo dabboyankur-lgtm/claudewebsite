@@ -32,6 +32,7 @@
           <li><a href="#module2" class="nav-link">AI Tools</a></li>
           <li><a href="#module3" class="nav-link">Responsible AI</a></li>
           <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#dashboard" class="xp-pill" title="View your progress">⚡ <span id="nav-xp">0</span> XP</a></li>
         </ul>
       </nav>
@@ -83,17 +84,29 @@
           </div>
         </div>
 
-        <h2 class="section-title">Choose a Learning Module</h2>
+        <h2 class="section-title" id="modules">Choose a Learning Module</h2>
         <div class="module-cards">
 
           <article class="card module-card" data-module-card="m1">
             <div class="module-card-top">
-              <span class="module-icon">🧠</span>
+              <!-- Neural network icon -->
+              <span class="module-icon icon-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2.2"/>
+                  <circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/>
+                  <path d="M6.6 7.4l3.7 3.2M6.6 16.6l3.7-3.2M13.7 10.6l3.7-3.2M13.7 13.4l3.7 3.2M7 6h10M7 18h10"/>
+                </svg>
+              </span>
               <span class="status-chip" data-status="m1">Not started</span>
             </div>
             <p class="module-number">Module 1</p>
             <h3>AI Fundamentals</h3>
-            <p>Learn what artificial intelligence is, how machine learning works, and what makes generative AI different.</p>
+            <p class="module-desc">Learn what artificial intelligence is, how machine learning works, and what makes generative AI different.</p>
+            <ul class="module-meta">
+              <li>4 lessons</li>
+              <li>5-question quiz</li>
+              <li>AI Explorer badge</li>
+            </ul>
             <div class="mini-progress"><div class="mini-progress-fill" data-mini-bar="m1"></div></div>
             <p class="mini-progress-label"><span data-steps="m1">0</span>/5 steps complete</p>
             <a href="#module1" class="btn btn-primary btn-small" data-module-btn="m1">Start Module</a>
@@ -101,12 +114,23 @@
 
           <article class="card module-card" data-module-card="m2">
             <div class="module-card-top">
-              <span class="module-icon">🛠️</span>
+              <!-- Laptop / technology icon -->
+              <span class="module-icon icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="11" rx="2"/>
+                  <path d="M2 19h20M9.5 8L7.5 9.5l2 1.5M14.5 8l2 1.5-2 1.5"/>
+                </svg>
+              </span>
               <span class="status-chip" data-status="m2">Not started</span>
             </div>
             <p class="module-number">Module 2</p>
             <h3>Practical AI Tools</h3>
-            <p>Meet ChatGPT, Claude, and Gemini, learn to write strong prompts, and build your own study prompts.</p>
+            <p class="module-desc">Meet ChatGPT, Claude, and Gemini, learn to write strong prompts, and practice in the AI Practice Lab.</p>
+            <ul class="module-meta">
+              <li>4 lessons</li>
+              <li>Practice Lab</li>
+              <li>Prompt Pro badge</li>
+            </ul>
             <div class="mini-progress"><div class="mini-progress-fill" data-mini-bar="m2"></div></div>
             <p class="mini-progress-label"><span data-steps="m2">0</span>/5 steps complete</p>
             <a href="#module2" class="btn btn-primary btn-small" data-module-btn="m2">Start Module</a>
@@ -114,12 +138,23 @@
 
           <article class="card module-card" data-module-card="m3">
             <div class="module-card-top">
-              <span class="module-icon">🛡️</span>
+              <!-- Shield icon -->
+              <span class="module-icon icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </span>
               <span class="status-chip" data-status="m3">Not started</span>
             </div>
             <p class="module-number">Module 3</p>
             <h3>Responsible AI</h3>
-            <p>Explore AI bias, privacy, misinformation, and academic integrity so you can use AI fairly and safely.</p>
+            <p class="module-desc">Explore AI bias, privacy, misinformation, and academic integrity so you can use AI fairly and safely.</p>
+            <ul class="module-meta">
+              <li>4 lessons</li>
+              <li>5-question quiz</li>
+              <li>Ethics Guardian badge</li>
+            </ul>
             <div class="mini-progress"><div class="mini-progress-fill" data-mini-bar="m3"></div></div>
             <p class="mini-progress-label"><span data-steps="m3">0</span>/5 steps complete</p>
             <a href="#module3" class="btn btn-primary btn-small" data-module-btn="m3">Start Module</a>
@@ -140,8 +175,39 @@
         <p class="section-intro">
           Earn <strong>25 XP</strong> for each lesson, <strong>10 XP</strong> for each correct quiz answer,
           and a <strong>50 XP bonus</strong> when you finish a module. Complete all 4 lessons and score at least
-          3/5 on a quiz to complete a module and unlock its badge.
+          3/5 on a quiz to complete a module and unlock its badge. Earn bonus XP from AI Practice Lab challenges.
         </p>
+
+        <!-- Welcome message (text is updated by script.js) -->
+        <div class="card welcome-card">
+          <div class="welcome-avatar" aria-hidden="true">🤖</div>
+          <div class="welcome-text">
+            <h3 id="welcome-title">Welcome back, AI Explorer!</h3>
+            <p id="welcome-message">Start with Module 1 to earn your first XP.</p>
+          </div>
+          <a href="#module1" class="btn btn-primary btn-small" id="next-step-btn">Start Learning</a>
+          <button class="btn btn-primary btn-small" id="show-celebration-btn" hidden>🎓 View Graduation</button>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="stat-tiles">
+          <div class="card stat-tile">
+            <p class="tile-value"><span id="modules-done">0</span><small>/3</small></p>
+            <p class="tile-label">Modules completed</p>
+          </div>
+          <div class="card stat-tile">
+            <p class="tile-value"><span id="lessons-done">0</span><small>/12</small></p>
+            <p class="tile-label">Lessons completed</p>
+          </div>
+          <div class="card stat-tile">
+            <p class="tile-value"><span id="badges-done">0</span><small>/3</small></p>
+            <p class="tile-label">Badges unlocked</p>
+          </div>
+          <div class="card stat-tile">
+            <p class="tile-value"><span id="lab-done">0</span><small>/3</small></p>
+            <p class="tile-label">Practice Lab challenges</p>
+          </div>
+        </div>
 
         <div class="dashboard-grid">
           <!-- XP + overall progress -->
@@ -149,6 +215,7 @@
             <p class="stat-label">Total XP</p>
             <p class="stat-value"><span id="total-xp">0</span><small> / <span id="max-xp">600</span> XP</small></p>
             <p class="stat-level">Level <span id="level">1</span> · <span id="rank">AI Rookie</span></p>
+            <p class="next-level" id="next-level">100 XP to Level 2</p>
 
             <div class="progress-label">
               <span>Overall progress</span>
@@ -160,13 +227,13 @@
             <p class="progress-note"><span id="steps-done">0</span> of 15 steps complete</p>
           </div>
 
-          <!-- Completed module indicators -->
+          <!-- Completed module indicators + quiz scores -->
           <div class="card stat-card">
-            <p class="stat-label">Modules</p>
+            <p class="stat-label">Modules &amp; Quiz Scores</p>
             <ul class="module-checklist">
-              <li data-check="m1"><span class="check-icon">○</span> AI Fundamentals</li>
-              <li data-check="m2"><span class="check-icon">○</span> Practical AI Tools</li>
-              <li data-check="m3"><span class="check-icon">○</span> Responsible AI</li>
+              <li data-check="m1"><span class="check-icon">○</span> <span class="check-name">AI Fundamentals</span> <span class="quiz-chip" data-quiz-score="m1">Quiz: –</span></li>
+              <li data-check="m2"><span class="check-icon">○</span> <span class="check-name">Practical AI Tools</span> <span class="quiz-chip" data-quiz-score="m2">Quiz: –</span></li>
+              <li data-check="m3"><span class="check-icon">○</span> <span class="check-name">Responsible AI</span> <span class="quiz-chip" data-quiz-score="m3">Quiz: –</span></li>
             </ul>
             <button class="btn btn-ghost btn-small" id="reset-btn">Reset Progress</button>
           </div>
@@ -222,9 +289,13 @@
               and making decisions.
             </p>
             <p>
-              AI doesn't think or feel like a person. It works by finding patterns in data and using those patterns to
-              make predictions. Almost all AI today is <strong>narrow AI</strong>: it is very good at specific tasks
-              (like translating a sentence) but cannot do everything a human can.
+              Early AI programs followed rules written by people. Most modern AI instead <strong>learns patterns from data</strong>
+              and uses them to make predictions or decisions. AI doesn't think, feel, or understand the world the way a person does.
+            </p>
+            <p>
+              Many AI systems are <strong>narrow AI</strong>, built for one kind of task like recognizing faces or recommending
+              videos. Even chatbots that can help with many tasks still have real limits: they can make confident mistakes and
+              don't have human judgment or experience.
             </p>
             <button class="btn btn-lesson" data-lesson="m1-l1">Mark Complete +25 XP</button>
           </article>
@@ -242,7 +313,12 @@
               <li><strong>Test:</strong> check how accurate it is on emails it has never seen.</li>
               <li><strong>Predict:</strong> use it on new emails to filter out spam.</li>
             </ol>
-            <p>The more good-quality data a model learns from, the better its predictions usually become.</p>
+            <p>
+              Common types include <strong>supervised learning</strong> (learning from labeled examples, like the spam filter),
+              <strong>unsupervised learning</strong> (finding groups or patterns in unlabeled data), and
+              <strong>reinforcement learning</strong> (learning by trial and error with rewards, like an AI learning a game).
+            </p>
+            <p>Good-quality, varied data usually leads to better predictions. A model also learns any mistakes or unfair patterns hidden in its data.</p>
             <button class="btn btn-lesson" data-lesson="m1-l2">Mark Complete +25 XP</button>
           </article>
 
@@ -254,9 +330,14 @@
               what it learned from huge amounts of training data.
             </p>
             <p>
-              Chatbots are powered by <strong>large language models (LLMs)</strong>, which are trained on enormous
-              amounts of text and learn to predict which words should come next. That's how they can write a paragraph,
-              answer a question, or explain a topic.
+              Chatbots are powered by <strong>large language models (LLMs)</strong>. An LLM is trained on enormous
+              amounts of text to predict what comes next, one small piece of text (a <strong>token</strong>) at a time.
+              It is then trained further, often with feedback from people, to be more helpful and safe. That's how it can
+              write a paragraph, answer a question, or explain a topic.
+            </p>
+            <p>
+              An LLM builds its answer from patterns it learned. It doesn't look facts up in a database, unless the tool is
+              also connected to web search or your files.
             </p>
             <p class="callout">
               ⚠️ Generative AI can <strong>"hallucinate,"</strong> meaning it gives an answer that sounds confident
@@ -315,15 +396,15 @@
               <div class="tool-card">
                 <h4>Claude</h4>
                 <p class="tool-maker">Made by Anthropic</p>
-                <p>Known for clear, detailed explanations and for working with long documents, like summarizing your class notes.</p>
+                <p>Can explain topics, answer questions, and work with long documents, like summarizing your own class notes.</p>
               </div>
               <div class="tool-card">
                 <h4>Gemini</h4>
                 <p class="tool-maker">Made by Google</p>
-                <p>Connects with Google apps like Docs and Search, which helps when you already work in Google tools for school.</p>
+                <p>Can connect with Google apps like Docs and Search, which helps when you already use Google tools for school.</p>
               </div>
             </div>
-            <p class="callout">📌 All AI tools can make mistakes. Always follow your school's AI policy and each tool's age requirements.</p>
+            <p class="callout">📌 All AI tools can make mistakes. Features, free and paid plans, and age rules change often, so follow your school's AI policy and check each tool's current terms.</p>
             <button class="btn btn-lesson" data-lesson="m2-l1">Mark Complete +25 XP</button>
           </article>
 
@@ -435,6 +516,64 @@
           </div>
         </div>
 
+        <!-- AI Practice Lab: a rule-based prompt coach (no real AI, no API, nothing leaves the browser) -->
+        <div class="card lab" id="practice-lab">
+          <div class="lab-grid">
+
+            <div class="lab-info">
+              <p class="eyebrow">AI Practice Lab</p>
+              <h3>🧪 Prompt Coach</h3>
+              <p>Type a prompt you might send to an AI tool. Prompt Coach scores it out of 10 and shows you how to make it better.</p>
+
+              <ul class="score-guide">
+                <li><strong>Clarity</strong><span>Is it easy to understand? (3 pts)</span></li>
+                <li><strong>Task</strong><span>Does it say exactly what to do and on what topic? (3 pts)</span></li>
+                <li><strong>Context</strong><span>Does it give a role, audience, or purpose? (2 pts)</span></li>
+                <li><strong>Format</strong><span>Does it ask for a format or length? (2 pts)</span></li>
+              </ul>
+
+              <h4 class="challenge-title">Lab Challenges</h4>
+              <!-- Filled in by script.js from the labChallenges list -->
+              <ul class="challenge-list" id="challenge-list"></ul>
+
+              <p class="simulator-note">
+                ℹ️ <strong>Practice simulator:</strong> Prompt Coach is <em>not</em> a real AI model. It uses simple
+                JavaScript rules to check your prompt, and nothing you type leaves your browser.
+              </p>
+            </div>
+
+            <div class="chat">
+              <div class="chat-top">
+                <span class="bot-avatar" aria-hidden="true">🤖</span>
+                <div class="chat-title">
+                  <strong>Prompt Coach</strong>
+                  <small>Prompt practice simulator · rule-based</small>
+                </div>
+                <button class="btn btn-ghost btn-small" id="clear-chat-btn">Clear Chat</button>
+              </div>
+
+              <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+              <div class="example-prompts">
+                <p>Try an example:</p>
+                <div class="example-list">
+                  <button class="example-chip" data-example="Help me with science.">😕 Help me with science.</button>
+                  <button class="example-chip" data-example="Summarize the causes of World War I.">🙂 Summarize the causes of World War I.</button>
+                  <button class="example-chip" data-example="Explain photosynthesis in simple language for a 9th-grade student using five bullet points.">😃 Explain photosynthesis for a 9th grader…</button>
+                  <button class="example-chip" data-example="Act as a chemistry tutor. Quiz me with 5 multiple-choice questions on balancing chemical equations for my 10th-grade test, one question at a time.">🏆 Act as a chemistry tutor…</button>
+                </div>
+              </div>
+
+              <form class="chat-input" id="chat-form">
+                <label for="chat-input" class="sr-only">Type your prompt</label>
+                <textarea id="chat-input" rows="2" maxlength="600" placeholder="Type a prompt to get feedback… (Enter to send)"></textarea>
+                <button type="submit" class="btn btn-primary" id="send-btn">Send</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
         <div class="card quiz" id="quiz-m2" data-quiz="m2"></div>
       </div>
     </section>
@@ -462,7 +601,8 @@
               AI learns from data created by people, so it can pick up human <strong>bias</strong> too. If training data is
               unbalanced or reflects unfair patterns, the AI's results can be unfair.
             </p>
-            <p><strong>Example:</strong> a hiring tool trained mostly on past resumes from one group of people may rank other groups lower, even if they're just as qualified.</p>
+            <p>Bias can come from the training data, from choices people make when designing the system, or from how the system is used.</p>
+            <p><strong>Examples:</strong> a hiring tool trained mostly on past resumes from one group of people may rank other groups lower, even if they're just as qualified. Studies have also found some face recognition systems make more errors for certain groups of people.</p>
             <p><strong>What you can do:</strong> question AI results, notice stereotypes, and remember that "computer-generated" doesn't mean "neutral."</p>
             <button class="btn btn-lesson" data-lesson="m3-l1">Mark Complete +25 XP</button>
           </article>
@@ -471,8 +611,13 @@
             <span class="lesson-tag">Lesson 2</span>
             <h3>Privacy</h3>
             <p>
-              What you type into an AI tool may be stored and used to improve the product. Treat a chatbot like a public
-              space: don't share anything you wouldn't want others to see.
+              How your data is handled <strong>depends on the AI service and its settings</strong>. Some services save your chat
+              history. Some may use conversations to train or improve their models unless you turn that off, and some let people
+              review conversations for safety. School accounts often have different rules than personal accounts.
+            </p>
+            <p>
+              Check the privacy settings and policy for any tool you use. To be safe, treat a chatbot like a public space:
+              don't share anything you wouldn't want others to see.
             </p>
             <p><strong>Never share:</strong></p>
             <ul>
@@ -505,19 +650,43 @@
             <h3>Academic Integrity</h3>
             <p>
               <strong>Academic integrity</strong> means being honest about your work. Turning in AI-written work as your own
-              is plagiarism, and it also skips the learning the assignment was meant to give you.
+              is academic dishonesty under most school policies, and it also skips the learning the assignment was meant to give you.
             </p>
             <p><strong>Golden rules:</strong></p>
             <ul>
               <li>Check your teacher's AI policy for every assignment.</li>
               <li>Use AI to <em>learn</em> (brainstorm, practice, get feedback), not to do the work for you.</li>
-              <li>Be transparent: say when and how you used AI if your teacher asks.</li>
+              <li>Be transparent: say when and how you used AI, and cite it the way your teacher asks (MLA and APA both have AI citation guidelines).</li>
             </ul>
+            <p>Tools that claim to detect AI writing can be wrong, so the best protection is honesty. Keep your notes and drafts to show your own work.</p>
             <button class="btn btn-lesson" data-lesson="m3-l4">Mark Complete +25 XP</button>
           </article>
         </div>
 
         <div class="card quiz" id="quiz-m3" data-quiz="m3"></div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ABOUT
+         ===================================================== -->
+    <section id="about" class="section section-alt">
+      <div class="container about">
+        <div class="about-text">
+          <p class="eyebrow">About</p>
+          <h2 class="section-title">About AI ACADEMY</h2>
+          <p>
+            AI ACADEMY is an educational platform designed to help high school students understand artificial intelligence,
+            explore practical AI tools, and learn how to use AI responsibly. Our goal is to make AI easier to understand and
+            help students prepare for a technology-driven future.
+          </p>
+        </div>
+        <ul class="about-points">
+          <li class="card"><strong>🧠 Understand</strong><span>Learn how AI, machine learning, and generative AI work.</span></li>
+          <li class="card"><strong>🛠️ Explore</strong><span>Practice writing prompts and using AI as a study partner.</span></li>
+          <li class="card"><strong>🛡️ Use Responsibly</strong><span>Protect your privacy, check facts, and keep your work honest.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -536,6 +705,33 @@
       <a href="#home" class="back-to-top">Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- =====================================================
+       COMPLETION CELEBRATION (shown when all 3 modules are complete)
+       ===================================================== -->
+  <div class="celebration" id="celebration" hidden>
+    <div class="celebration-box" role="dialog" aria-modal="true" aria-labelledby="celebration-title">
+      <div class="confetti" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <button class="celebration-close" id="celebration-close" aria-label="Close celebration">✕</button>
+      <p class="celebration-emoji" aria-hidden="true">🎓</p>
+      <h2 id="celebration-title" class="gradient-text">CONGRATULATIONS!</h2>
+      <p class="celebration-subtitle">You are officially an AI ACADEMY graduate!</p>
+      <p class="celebration-xp"><span id="celebration-xp">0</span> XP earned</p>
+      <div class="celebration-badges">
+        <div class="celebration-badge"><span>🧠</span><p>AI Explorer</p></div>
+        <div class="celebration-badge"><span>🛠️</span><p>Prompt Pro</p></div>
+        <div class="celebration-badge"><span>🛡️</span><p>Ethics Guardian</p></div>
+      </div>
+      <p class="celebration-message">
+        You've learned how AI works, how to use AI tools to study smarter, and how to use AI responsibly.
+        Keep asking questions, checking facts, and using AI to support your thinking, not replace it.
+      </p>
+      <a href="#modules" class="btn btn-primary" id="revisit-btn">Revisit Learning Modules</a>
+    </div>
+  </div>
 
   <!-- Pop-up messages for XP and badges appear here -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
