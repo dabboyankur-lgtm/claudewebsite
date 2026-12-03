@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Academy | Discover the Power of AI</title>
+  <meta name="description" content="AI Academy is an interactive learning portal that helps high school students understand AI, use AI tools, and use AI responsibly.">
+
+  <!-- Google Fonts: Space Grotesk (headings) and Inter (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       NAVIGATION BAR
+       ===================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="AI Academy home">
+        <span class="logo-icon">AI</span>
+        <span class="logo-text">AI <span>ACADEMY</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#module1" class="nav-link">Fundamentals</a></li>
+          <li><a href="#module2" class="nav-link">AI Tools</a></li>
+          <li><a href="#module3" class="nav-link">Responsible AI</a></li>
+          <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+          <li><a href="#dashboard" class="xp-pill" title="View your progress">⚡ <span id="nav-xp">0</span> XP</a></li>
+        </ul>
+      </nav>
+
+      <!-- Hamburger button (only visible on phones and tablets) -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         HOMEPAGE (HERO + MODULE CARDS)
+         ===================================================== -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow">Interactive learning portal · Grades 9–12</p>
+            <h1>Discover the <span class="gradient-text">Power of AI.</span></h1>
+            <p class="hero-intro">
+              Artificial intelligence is already part of your daily life, from the videos you're recommended
+              to the apps that finish your sentences. AI Academy shows you how AI works, how to use AI tools
+              to study smarter, and how to use them honestly. Finish lessons and quizzes to earn XP and unlock badges.
+            </p>
+            <div class="hero-buttons">
+              <a href="#module1" class="btn btn-primary">Start Learning</a>
+              <a href="#dashboard" class="btn btn-outline">View My Progress</a>
+            </div>
+            <ul class="hero-stats">
+              <li><strong>3</strong> Modules</li>
+              <li><strong>12</strong> Lessons</li>
+              <li><strong>15</strong> Quiz Questions</li>
+              <li><strong>3</strong> Badges</li>
+            </ul>
+          </div>
+
+          <!-- Decorative AI graphic (made with CSS only, hidden on small screens) -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit"></div>
+            <div class="orbit orbit-inner"></div>
+            <div class="ai-core">AI</div>
+            <span class="chip chip-1">🧠 Machine Learning</span>
+            <span class="chip chip-2">💬 Chatbots</span>
+            <span class="chip chip-3">✨ Generative AI</span>
+            <span class="chip chip-4">🛡️ Ethics</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Choose a Learning Module</h2>
+        <div class="module-cards">
+
+          <article class="card module-card" data-module-card="m1">
+            <div class="module-card-top">
+              <span class="module-icon">🧠</span>
+              <span class="status-chip" data-status="m1">Not started</span>
+            </div>
+            <p class="module-number">Module 1</p>
+            <h3>AI Fundamentals</h3>
+            <p>Learn what artificial intelligence is, how machine learning works, and what makes generative AI different.</p>
+            <div class="mini-progress"><div class="mini-progress-fill" data-mini-bar="m1"></div></div>
+            <p class="mini-progress-label"><span data-steps="m1">0</span>/5 steps complete</p>
+            <a href="#module1" class="btn btn-primary btn-small" data-module-btn="m1">Start Module</a>
+          </article>
+
+          <article class="card module-card" data-module-card="m2">
+            <div class="module-card-top">
+              <span class="module-icon">🛠️</span>
+              <span class="status-chip" data-status="m2">Not started</span>
+            </div>
+            <p class="module-number">Module 2</p>
+            <h3>Practical AI Tools</h3>
+            <p>Meet ChatGPT, Claude, and Gemini, learn to write strong prompts, and build your own study prompts.</p>
+            <div class="mini-progress"><div class="mini-progress-fill" data-mini-bar="m2"></div></div>
+            <p class="mini-progress-label"><span data-steps="m2">0</span>/5 steps complete</p>
+            <a href="#module2" class="btn btn-primary btn-small" data-module-btn="m2">Start Module</a>
+          </article>
+
+          <article class="card module-card" data-module-card="m3">
+            <div class="module-card-top">
+              <span class="module-icon">🛡️</span>
+              <span class="status-chip" data-status="m3">Not started</span>
+            </div>
+            <p class="module-number">Module 3</p>
+            <h3>Responsible AI</h3>
+            <p>Explore AI bias, privacy, misinformation, and academic integrity so you can use AI fairly and safely.</p>
+            <div class="mini-progress"><div class="mini-progress-fill" data-mini-bar="m3"></div></div>
+            <p class="mini-progress-label"><span data-steps="m3">0</span>/5 steps complete</p>
+            <a href="#module3" class="btn btn-primary btn-small" data-module-btn="m3">Start Module</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         PROGRESS DASHBOARD (XP, PROGRESS BAR, BADGES)
+         ===================================================== -->
+    <section id="dashboard" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow">Gamification</p>
+        <h2 class="section-title">Your Progress Dashboard</h2>
+        <p class="section-intro">
+          Earn <strong>25 XP</strong> for each lesson, <strong>10 XP</strong> for each correct quiz answer,
+          and a <strong>50 XP bonus</strong> when you finish a module. Complete all 4 lessons and score at least
+          3/5 on a quiz to complete a module and unlock its badge.
+        </p>
+
+        <div class="dashboard-grid">
+          <!-- XP + overall progress -->
+          <div class="card stat-card">
+            <p class="stat-label">Total XP</p>
+            <p class="stat-value"><span id="total-xp">0</span><small> / <span id="max-xp">600</span> XP</small></p>
+            <p class="stat-level">Level <span id="level">1</span> · <span id="rank">AI Rookie</span></p>
+
+            <div class="progress-label">
+              <span>Overall progress</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-label="Overall course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p class="progress-note"><span id="steps-done">0</span> of 15 steps complete</p>
+          </div>
+
+          <!-- Completed module indicators -->
+          <div class="card stat-card">
+            <p class="stat-label">Modules</p>
+            <ul class="module-checklist">
+              <li data-check="m1"><span class="check-icon">○</span> AI Fundamentals</li>
+              <li data-check="m2"><span class="check-icon">○</span> Practical AI Tools</li>
+              <li data-check="m3"><span class="check-icon">○</span> Responsible AI</li>
+            </ul>
+            <button class="btn btn-ghost btn-small" id="reset-btn">Reset Progress</button>
+          </div>
+        </div>
+
+        <!-- Achievement badges -->
+        <h3 class="sub-title">Achievement Badges</h3>
+        <div class="badges">
+          <div class="card badge locked" data-badge="m1">
+            <div class="badge-icon">🧠</div>
+            <h4>AI Explorer</h4>
+            <p>Complete Module 1: AI Fundamentals</p>
+            <span class="badge-status">🔒 Locked</span>
+          </div>
+          <div class="card badge locked" data-badge="m2">
+            <div class="badge-icon">🛠️</div>
+            <h4>Prompt Pro</h4>
+            <p>Complete Module 2: Practical AI Tools</p>
+            <span class="badge-status">🔒 Locked</span>
+          </div>
+          <div class="card badge locked" data-badge="m3">
+            <div class="badge-icon">🛡️</div>
+            <h4>Ethics Guardian</h4>
+            <p>Complete Module 3: Responsible AI</p>
+            <span class="badge-status">🔒 Locked</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         MODULE 1: AI FUNDAMENTALS
+         ===================================================== -->
+    <section id="module1" class="section">
+      <div class="container">
+        <div class="module-header">
+          <div>
+            <p class="eyebrow">Module 1</p>
+            <h2 class="section-title">🧠 AI Fundamentals</h2>
+            <p class="section-intro">Build a strong foundation: what AI is, how machines learn from data, and how generative AI creates new content.</p>
+          </div>
+          <span class="status-chip" data-status="m1">Not started</span>
+        </div>
+
+        <div class="lessons">
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 1</span>
+            <h3>What is Artificial Intelligence?</h3>
+            <p>
+              <strong>Artificial intelligence (AI)</strong> is a branch of computer science that builds systems able to do tasks
+              that usually need human intelligence, such as understanding language, recognizing images, spotting patterns,
+              and making decisions.
+            </p>
+            <p>
+              AI doesn't think or feel like a person. It works by finding patterns in data and using those patterns to
+              make predictions. Almost all AI today is <strong>narrow AI</strong>: it is very good at specific tasks
+              (like translating a sentence) but cannot do everything a human can.
+            </p>
+            <button class="btn btn-lesson" data-lesson="m1-l1">Mark Complete +25 XP</button>
+          </article>
+
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 2</span>
+            <h3>How Machine Learning Works</h3>
+            <p>
+              <strong>Machine learning (ML)</strong> is a type of AI where computers learn from examples instead of
+              following rules written by a programmer. Here's the basic process:
+            </p>
+            <ol>
+              <li><strong>Collect data:</strong> for example, thousands of emails labeled "spam" or "not spam."</li>
+              <li><strong>Train:</strong> the model studies the examples and finds patterns.</li>
+              <li><strong>Test:</strong> check how accurate it is on emails it has never seen.</li>
+              <li><strong>Predict:</strong> use it on new emails to filter out spam.</li>
+            </ol>
+            <p>The more good-quality data a model learns from, the better its predictions usually become.</p>
+            <button class="btn btn-lesson" data-lesson="m1-l2">Mark Complete +25 XP</button>
+          </article>
+
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 3</span>
+            <h3>What is Generative AI?</h3>
+            <p>
+              <strong>Generative AI</strong> creates <em>new</em> content (text, images, music, video, or code) based on
+              what it learned from huge amounts of training data.
+            </p>
+            <p>
+              Chatbots are powered by <strong>large language models (LLMs)</strong>, which are trained on enormous
+              amounts of text and learn to predict which words should come next. That's how they can write a paragraph,
+              answer a question, or explain a topic.
+            </p>
+            <p class="callout">
+              ⚠️ Generative AI can <strong>"hallucinate,"</strong> meaning it gives an answer that sounds confident
+              but is wrong or made up. Always double-check important facts.
+            </p>
+            <button class="btn btn-lesson" data-lesson="m1-l3">Mark Complete +25 XP</button>
+          </article>
+
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 4</span>
+            <h3>AI in Everyday Life</h3>
+            <p>You probably use AI many times a day without noticing:</p>
+            <ul class="icon-list">
+              <li>🎵 <strong>Recommendations:</strong> music, video, and shopping apps suggest what you might like.</li>
+              <li>📱 <strong>Face unlock:</strong> your phone recognizes your face.</li>
+              <li>⌨️ <strong>Autocorrect:</strong> your keyboard predicts the next word you'll type.</li>
+              <li>🗺️ <strong>Maps:</strong> navigation apps predict traffic and suggest faster routes.</li>
+              <li>📧 <strong>Spam filters:</strong> your inbox blocks junk mail automatically.</li>
+              <li>🌎 <strong>Translation:</strong> apps translate signs and conversations instantly.</li>
+            </ul>
+            <button class="btn btn-lesson" data-lesson="m1-l4">Mark Complete +25 XP</button>
+          </article>
+        </div>
+
+        <!-- Quiz is built by script.js using the questions in quizData -->
+        <div class="card quiz" id="quiz-m1" data-quiz="m1"></div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         MODULE 2: PRACTICAL AI TOOLS
+         ===================================================== -->
+    <section id="module2" class="section section-alt">
+      <div class="container">
+        <div class="module-header">
+          <div>
+            <p class="eyebrow">Module 2</p>
+            <h2 class="section-title">🛠️ Practical AI Tools</h2>
+            <p class="section-intro">Get to know popular AI assistants and learn how to use them as a study partner, not a shortcut.</p>
+          </div>
+          <span class="status-chip" data-status="m2">Not started</span>
+        </div>
+
+        <div class="lessons">
+          <article class="card lesson lesson-wide">
+            <span class="lesson-tag">Lesson 1</span>
+            <h3>Meet the AI Assistants</h3>
+            <p>ChatGPT, Claude, and Gemini are AI chatbots built on large language models. You type a question or instruction (called a <strong>prompt</strong>) and they write a response.</p>
+            <div class="tool-cards">
+              <div class="tool-card">
+                <h4>ChatGPT</h4>
+                <p class="tool-maker">Made by OpenAI</p>
+                <p>One of the most widely used AI chatbots. Good for explaining ideas, brainstorming, and practicing conversations.</p>
+              </div>
+              <div class="tool-card">
+                <h4>Claude</h4>
+                <p class="tool-maker">Made by Anthropic</p>
+                <p>Known for clear, detailed explanations and for working with long documents, like summarizing your class notes.</p>
+              </div>
+              <div class="tool-card">
+                <h4>Gemini</h4>
+                <p class="tool-maker">Made by Google</p>
+                <p>Connects with Google apps like Docs and Search, which helps when you already work in Google tools for school.</p>
+              </div>
+            </div>
+            <p class="callout">📌 All AI tools can make mistakes. Always follow your school's AI policy and each tool's age requirements.</p>
+            <button class="btn btn-lesson" data-lesson="m2-l1">Mark Complete +25 XP</button>
+          </article>
+
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 2</span>
+            <h3>Studying Smarter with AI</h3>
+            <p>Used the right way, AI can be like a tutor who is available 24/7.</p>
+            <p><strong>✅ Smart ways to use AI:</strong></p>
+            <ul>
+              <li>Ask it to explain a confusing topic in simpler words.</li>
+              <li>Have it quiz you before a test.</li>
+              <li>Turn your notes into flashcards or a study guide.</li>
+              <li>Get feedback on a draft <em>you</em> wrote.</li>
+            </ul>
+            <p><strong>❌ Avoid:</strong> copying answers, having AI write your assignments, or trusting it without checking.</p>
+            <button class="btn btn-lesson" data-lesson="m2-l2">Mark Complete +25 XP</button>
+          </article>
+
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 3</span>
+            <h3>Writing Great Prompts</h3>
+            <p>The better your prompt, the better the answer. Use this simple formula:</p>
+            <p class="formula"><span>Role</span> + <span>Task</span> + <span>Context</span> + <span>Format</span></p>
+            <p><strong>Weak prompt:</strong> "Tell me about photosynthesis."</p>
+            <p><strong>Strong prompt:</strong> "Act as a biology tutor. Explain photosynthesis to a 10th grader using a simple analogy, then give me 3 practice questions."</p>
+            <button class="btn btn-lesson" data-lesson="m2-l3">Mark Complete +25 XP</button>
+          </article>
+
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 4</span>
+            <h3>Check and Improve the Answer</h3>
+            <p>Your first prompt is just the start of the conversation. Make the answer better by:</p>
+            <ul>
+              <li><strong>Following up:</strong> "Can you explain step 2 differently?"</li>
+              <li><strong>Asking for examples:</strong> "Give me a real-world example."</li>
+              <li><strong>Verifying facts:</strong> compare with your textbook or a trusted website.</li>
+              <li><strong>Asking for sources:</strong> then check that the sources actually exist.</li>
+            </ul>
+            <button class="btn btn-lesson" data-lesson="m2-l4">Mark Complete +25 XP</button>
+          </article>
+        </div>
+
+        <!-- Prompt Generator -->
+        <div class="card generator" id="prompt-generator">
+          <h3>⚡ Study Prompt Generator</h3>
+          <p>Pick your options and click <strong>Generate Prompt</strong>. Then copy it into ChatGPT, Claude, or Gemini.</p>
+
+          <form id="prompt-form" class="generator-form">
+            <label>
+              What do you want to do?
+              <select id="prompt-task">
+                <option value="explain">Explain a concept</option>
+                <option value="studyGuide">Create a study guide</option>
+                <option value="quiz">Quiz me</option>
+                <option value="flashcards">Make flashcards</option>
+                <option value="feedback">Get feedback on my writing</option>
+                <option value="steps">Guide me through a problem</option>
+              </select>
+            </label>
+
+            <label>
+              Subject
+              <select id="prompt-subject">
+                <option>Biology</option>
+                <option>Chemistry</option>
+                <option>Physics</option>
+                <option>Math</option>
+                <option>English</option>
+                <option>History</option>
+                <option>Computer Science</option>
+                <option>Spanish</option>
+              </select>
+            </label>
+
+            <label>
+              Topic
+              <input type="text" id="prompt-topic" placeholder="e.g. cell division" maxlength="80">
+            </label>
+
+            <label>
+              Grade level
+              <select id="prompt-grade">
+                <option value="9">9th grade</option>
+                <option value="10">10th grade</option>
+                <option value="11">11th grade</option>
+                <option value="12">12th grade</option>
+              </select>
+            </label>
+
+            <label class="full-width">
+              Explanation style
+              <select id="prompt-style">
+                <option value="simple">Simple and easy to understand</option>
+                <option value="examples">Use real-world examples</option>
+                <option value="detailed">Detailed with key vocabulary</option>
+                <option value="bullets">Short bullet points</option>
+              </select>
+            </label>
+
+            <button type="submit" class="btn btn-primary full-width">Generate Prompt</button>
+          </form>
+
+          <p class="form-error" id="prompt-error" role="alert"></p>
+
+          <div class="prompt-output-box">
+            <p class="prompt-output-label">Your prompt:</p>
+            <p id="prompt-output" class="prompt-output empty">Your generated prompt will appear here.</p>
+            <button class="btn btn-secondary btn-small" id="copy-btn" disabled>📋 Copy Prompt</button>
+          </div>
+        </div>
+
+        <div class="card quiz" id="quiz-m2" data-quiz="m2"></div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         MODULE 3: RESPONSIBLE AI
+         ===================================================== -->
+    <section id="module3" class="section">
+      <div class="container">
+        <div class="module-header">
+          <div>
+            <p class="eyebrow">Module 3</p>
+            <h2 class="section-title">🛡️ Responsible AI</h2>
+            <p class="section-intro">AI is powerful, and that means using it carefully. Learn the risks and how to be a responsible AI user.</p>
+          </div>
+          <span class="status-chip" data-status="m3">Not started</span>
+        </div>
+
+        <div class="lessons">
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 1</span>
+            <h3>AI Bias</h3>
+            <p>
+              AI learns from data created by people, so it can pick up human <strong>bias</strong> too. If training data is
+              unbalanced or reflects unfair patterns, the AI's results can be unfair.
+            </p>
+            <p><strong>Example:</strong> a hiring tool trained mostly on past resumes from one group of people may rank other groups lower, even if they're just as qualified.</p>
+            <p><strong>What you can do:</strong> question AI results, notice stereotypes, and remember that "computer-generated" doesn't mean "neutral."</p>
+            <button class="btn btn-lesson" data-lesson="m3-l1">Mark Complete +25 XP</button>
+          </article>
+
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 2</span>
+            <h3>Privacy</h3>
+            <p>
+              What you type into an AI tool may be stored and used to improve the product. Treat a chatbot like a public
+              space: don't share anything you wouldn't want others to see.
+            </p>
+            <p><strong>Never share:</strong></p>
+            <ul>
+              <li>Passwords or login information</li>
+              <li>Your full name, address, or phone number</li>
+              <li>Other people's personal information or photos</li>
+              <li>Private school records or health details</li>
+            </ul>
+            <button class="btn btn-lesson" data-lesson="m3-l2">Mark Complete +25 XP</button>
+          </article>
+
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 3</span>
+            <h3>Misinformation</h3>
+            <p>
+              AI can produce false information by mistake (hallucinations) and can be used on purpose to make
+              <strong>deepfakes</strong>: fake images, videos, or audio that look and sound real.
+            </p>
+            <p><strong>Fact-check like a pro:</strong></p>
+            <ul>
+              <li>Check if trusted news sources report the same thing.</li>
+              <li>Look for the original source of an image or quote.</li>
+              <li>Be extra careful with content that makes you very angry or shocked.</li>
+            </ul>
+            <button class="btn btn-lesson" data-lesson="m3-l3">Mark Complete +25 XP</button>
+          </article>
+
+          <article class="card lesson">
+            <span class="lesson-tag">Lesson 4</span>
+            <h3>Academic Integrity</h3>
+            <p>
+              <strong>Academic integrity</strong> means being honest about your work. Turning in AI-written work as your own
+              is plagiarism, and it also skips the learning the assignment was meant to give you.
+            </p>
+            <p><strong>Golden rules:</strong></p>
+            <ul>
+              <li>Check your teacher's AI policy for every assignment.</li>
+              <li>Use AI to <em>learn</em> (brainstorm, practice, get feedback), not to do the work for you.</li>
+              <li>Be transparent: say when and how you used AI if your teacher asks.</li>
+            </ul>
+            <button class="btn btn-lesson" data-lesson="m3-l4">Mark Complete +25 XP</button>
+          </article>
+        </div>
+
+        <div class="card quiz" id="quiz-m3" data-quiz="m3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo">
+        <span class="logo-icon">AI</span>
+        <span class="logo-text">AI <span>ACADEMY</span></span>
+      </a>
+      <p>An interactive AI learning portal for high school students. Learn it. Use it. Use it responsibly.</p>
+      <a href="#home" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Pop-up messages for XP and badges appear here -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

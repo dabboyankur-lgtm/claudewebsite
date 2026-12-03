@@ -1,0 +1,1264 @@
+/* =========================================================
+   AI ACADEMY - STYLESHEET
+   Sections:
+   1. Colors & base styles
+   2. Buttons
+   3. Navigation bar
+   4. Hero / homepage
+   5. Cards & module cards
+   6. Dashboard & badges
+   7. Lessons
+   8. Prompt generator
+   9. Quizzes
+   10. Footer & toasts
+   11. Responsive (tablet & phone)
+   ========================================================= */
+
+
+/* ---------- 1. COLORS & BASE STYLES ---------- */
+/* Change these variables to re-theme the whole website */
+:root {
+  --navy-dark: #070b1f;
+  --navy: #0b1130;
+  --navy-light: #131b45;
+  --card: #141c47;
+  --border: #26306b;
+
+  --purple: #8b5cf6;
+  --purple-light: #a78bfa;
+  --cyan: #22d3ee;
+  --green: #34d399;
+  --red: #f87171;
+  --yellow: #fbbf24;
+
+  --text: #e8ebff;
+  --text-muted: #a3abd6;
+
+  --gradient: linear-gradient(135deg, var(--purple), var(--cyan));
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --nav-height: 70px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--navy);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--cyan);
+}
+
+ul, ol {
+  padding-left: 1.3rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Every section leaves room for the sticky navbar when you jump to it */
+section {
+  scroll-margin-top: var(--nav-height);
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-alt {
+  background-color: var(--navy-dark);
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 2.1rem;
+  margin-bottom: 12px;
+}
+
+.section-intro {
+  color: var(--text-muted);
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+
+.sub-title {
+  font-size: 1.4rem;
+  margin: 40px 0 18px;
+}
+
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 2. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 28px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--gradient);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 26px rgba(34, 211, 238, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--cyan);
+}
+
+.btn-outline:hover {
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.btn-secondary {
+  background: var(--cyan);
+  color: var(--navy-dark);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.btn-small {
+  padding: 9px 20px;
+  font-size: 0.9rem;
+}
+
+/* "Mark Complete" lesson button */
+.btn-lesson {
+  margin-top: auto;
+  align-self: flex-start;
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--purple-light);
+  border: 1px solid var(--purple);
+  padding: 10px 22px;
+  font-size: 0.92rem;
+}
+
+.btn-lesson:hover {
+  background: var(--purple);
+  color: #ffffff;
+}
+
+.btn-lesson.completed {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--green);
+  border-color: var(--green);
+  cursor: default;
+  transform: none;
+}
+
+
+/* ---------- 3. NAVIGATION BAR ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: rgba(7, 11, 31, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.logo-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--gradient);
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.logo-text {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+}
+
+.logo-text span {
+  color: var(--cyan);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+
+.nav-link {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text);
+  background: rgba(139, 92, 246, 0.18);
+}
+
+.xp-pill {
+  display: block;
+  margin-left: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.xp-pill:hover {
+  background: rgba(34, 211, 238, 0.12);
+}
+
+/* Hamburger icon (hidden on desktop) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--text);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+
+/* ---------- 4. HERO / HOMEPAGE ---------- */
+.hero {
+  padding: 90px 0 80px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.28), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(34, 211, 238, 0.18), transparent 40%),
+    var(--navy);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 70px;
+}
+
+/* Glowing "AI core" graphic with orbiting topic chips (pure CSS) */
+.hero-visual {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  margin: 0 auto;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(34, 211, 238, 0.35);
+  border-radius: 50%;
+}
+
+.orbit-inner {
+  inset: 60px;
+  border-color: rgba(139, 92, 246, 0.45);
+}
+
+.ai-core {
+  position: absolute;
+  inset: 110px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gradient);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 0 60px rgba(139, 92, 246, 0.6), 0 0 120px rgba(34, 211, 238, 0.3);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.chip {
+  position: absolute;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: float 4s ease-in-out infinite;
+}
+
+.chip-1 { top: 18px; left: 30px; color: var(--cyan); }
+.chip-2 { top: 90px; right: -20px; color: var(--purple-light); animation-delay: 1s; }
+.chip-3 { bottom: 60px; left: -10px; color: var(--purple-light); animation-delay: 2s; }
+.chip-4 { bottom: 10px; right: 40px; color: var(--cyan); animation-delay: 3s; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.hero h1 {
+  font-size: 3.6rem;
+  margin-bottom: 20px;
+}
+
+/* Keep "Power of AI." together on one line */
+.hero h1 .gradient-text {
+  white-space: nowrap;
+}
+
+.hero-intro {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  list-style: none;
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.hero-stats strong {
+  color: var(--text);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.3rem;
+  margin-right: 4px;
+}
+
+
+/* ---------- 5. CARDS & MODULE CARDS ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.module-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.module-card {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.module-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.25);
+}
+
+.module-card.complete {
+  border-color: var(--green);
+}
+
+.module-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.module-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  font-size: 1.6rem;
+  border-radius: 14px;
+  background: rgba(139, 92, 246, 0.18);
+}
+
+.module-number {
+  color: var(--cyan);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.module-card h3 {
+  font-size: 1.4rem;
+  margin: 4px 0 10px;
+}
+
+.module-card > p {
+  color: var(--text-muted);
+}
+
+.module-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.mini-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--navy-dark);
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gradient);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.mini-progress-label {
+  font-size: 0.85rem;
+  margin: 8px 0 18px;
+}
+
+/* Status chip: Not started / In progress / Completed */
+.status-chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(163, 171, 214, 0.15);
+  color: var(--text-muted);
+}
+
+.status-chip.in-progress {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--yellow);
+}
+
+.status-chip.complete {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--green);
+}
+
+
+/* ---------- 6. DASHBOARD & BADGES ---------- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.stat-value {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 6px 0;
+}
+
+.stat-value small {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-level {
+  color: var(--purple-light);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  height: 16px;
+  border-radius: 999px;
+  background: var(--navy-dark);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gradient);
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.progress-note {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.module-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 22px;
+}
+
+.module-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.check-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.module-checklist li.done {
+  color: var(--text);
+}
+
+.module-checklist li.done .check-icon {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--navy-dark);
+  font-weight: 700;
+}
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.badge {
+  text-align: center;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.badge:hover {
+  transform: translateY(-4px);
+}
+
+.badge-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  font-size: 2.4rem;
+  background: var(--gradient);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+}
+
+.badge h4 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.badge p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 12px;
+}
+
+.badge-status {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+/* Locked badges are greyed out */
+.badge.locked .badge-icon {
+  background: var(--navy-dark);
+  box-shadow: none;
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.badge.locked .badge-status {
+  color: var(--text-muted);
+}
+
+.badge.unlocked {
+  border-color: var(--purple);
+}
+
+.badge.just-unlocked {
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+
+/* ---------- 7. LESSONS ---------- */
+.module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.module-header .status-chip {
+  margin-top: 6px;
+}
+
+.lessons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.25s;
+}
+
+.lesson:hover {
+  border-color: var(--purple);
+}
+
+.lesson-wide {
+  grid-column: 1 / -1;
+}
+
+.lesson h3 {
+  font-size: 1.35rem;
+}
+
+.lesson p,
+.lesson li {
+  color: var(--text-muted);
+}
+
+.lesson strong {
+  color: var(--text);
+}
+
+.lesson ul,
+.lesson ol {
+  display: grid;
+  gap: 6px;
+}
+
+.lesson-tag {
+  align-self: flex-start;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--cyan);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.icon-list {
+  list-style: none;
+  padding: 0;
+}
+
+.callout {
+  padding: 12px 16px;
+  border-left: 4px solid var(--yellow);
+  border-radius: 8px;
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.formula span {
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.2);
+  color: var(--purple-light);
+}
+
+.tool-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.tool-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.tool-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+}
+
+.tool-card h4 {
+  font-size: 1.2rem;
+}
+
+.tool-maker {
+  color: var(--cyan) !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+
+/* ---------- 8. PROMPT GENERATOR ---------- */
+.generator {
+  margin-bottom: 32px;
+  border-color: var(--cyan);
+}
+
+.generator h3 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.generator > p {
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.generator-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.generator-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.generator-form select,
+.generator-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--navy-dark);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.generator-form select:focus,
+.generator-form input:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-error {
+  color: var(--red);
+  font-weight: 600;
+  min-height: 1.6em;
+  margin-top: 10px;
+}
+
+.prompt-output-box {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--navy-dark);
+  border: 1px dashed var(--border);
+}
+
+.prompt-output-label {
+  font-weight: 600;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.prompt-output {
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+}
+
+.prompt-output.empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+
+/* ---------- 9. QUIZZES ---------- */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.quiz-header h3 {
+  font-size: 1.5rem;
+}
+
+.quiz-best {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.quiz-intro {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.question {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.question-text {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.option {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--navy-light);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--cyan);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.correct {
+  border-color: var(--green);
+  background: rgba(52, 211, 153, 0.25);
+  box-shadow: inset 0 0 0 1px var(--green);
+  font-weight: 600;
+}
+
+.option.correct::before {
+  content: "✓ ";
+  color: var(--green);
+}
+
+.option.incorrect {
+  border-color: var(--red);
+  background: rgba(248, 113, 113, 0.25);
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.option.incorrect::before {
+  content: "✗ ";
+  color: var(--red);
+}
+
+.feedback {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.feedback.correct {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--green);
+}
+
+.feedback.incorrect {
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--red);
+}
+
+.feedback span {
+  display: block;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.quiz-result {
+  margin-top: 10px;
+  padding: 24px;
+  border-radius: 14px;
+  text-align: center;
+  background: var(--navy-dark);
+  border: 1px solid var(--border);
+}
+
+.quiz-result h4 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.quiz-result p {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.quiz-result.passed {
+  border-color: var(--green);
+}
+
+
+/* ---------- 10. FOOTER & TOASTS ---------- */
+.footer {
+  padding: 40px 0;
+  background: var(--navy-dark);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  max-width: 460px;
+}
+
+.back-to-top {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.toast-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: calc(100% - 40px);
+}
+
+.toast {
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--purple);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  animation: slide-in 0.35s ease;
+}
+
+.toast.badge-toast {
+  border-color: var(--yellow);
+}
+
+.toast.hide {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ---------- 11. RESPONSIVE (TABLET & PHONE) ---------- */
+@media (max-width: 960px) {
+  .module-cards,
+  .badges {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tool-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hide the hero graphic on smaller screens to keep things clean */
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  /* Mobile menu: links drop down under the navbar */
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 14px 20px 20px;
+    background: var(--navy-dark);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 12px 16px;
+  }
+
+  .xp-pill {
+    margin: 8px 0 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 700px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .hero {
+    padding: 60px 0;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-grid {
+    margin-bottom: 50px;
+  }
+
+  .section-title {
+    font-size: 1.7rem;
+  }
+
+  .module-cards,
+  .badges,
+  .lessons,
+  .dashboard-grid,
+  .options,
+  .generator-form {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .module-header {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .module-header .status-chip {
+    margin: 0 0 20px;
+  }
+
+  .hero-buttons .btn {
+    flex: 1 1 100%;
+  }
+
+  .stat-value {
+    font-size: 2.4rem;
+  }
+
+  .toast-container {
+    left: 20px;
+    right: 20px;
+  }
+}
